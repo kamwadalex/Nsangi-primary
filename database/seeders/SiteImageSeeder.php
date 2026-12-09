@@ -74,14 +74,14 @@ class SiteImageSeeder extends Seeder
         $badgeDir = storage_path('app/public/settings');
         File::ensureDirectoryExists($badgeDir);
         $badgeExtension = strtolower(pathinfo($badgeSource, PATHINFO_EXTENSION));
-        $badgePath = $badgeDir.'/school-badge.'.$badgeExtension;
+        $badgePath = $badgeDir.'/school-badge-bright.'.$badgeExtension;
         File::copy($badgeSource, $badgePath);
         if ($badgeExtension === 'jpeg' || $badgeExtension === 'jpg') {
             File::copy($badgeSource, public_path('favicon.jpeg'));
         }
 
         if (! Setting::get('logo')) {
-            Setting::set('logo', 'settings/school-badge.'.$badgeExtension);
+            Setting::set('logo', 'settings/school-badge-bright.'.$badgeExtension);
         }
     }
 
