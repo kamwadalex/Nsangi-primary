@@ -16,7 +16,7 @@
                 <option value="">— None —</option>
                 <option value="about" @selected(old('section', $page->section) === 'about')>About</option>
                 <option value="academics" @selected(old('section', $page->section) === 'academics')>Academics</option>
-                <option value="students" @selected(old('section', $page->section) === 'students')>Students</option>
+                <option value="students" @selected(old('section', $page->section) === 'students')>Learner&rsquo;s Life</option>
             </select>
         </div>
         <div class="form-group">

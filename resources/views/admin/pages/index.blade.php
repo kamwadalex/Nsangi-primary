@@ -14,7 +14,7 @@
             @forelse($pages as $page)
             <tr>
                 <td>{{ $page->title }}</td>
-                <td>{{ $page->section }}</td>
+                <td>{{ match ($page->section) { 'students' => "Learner's Life", 'academics' => 'Academics', default => ucfirst($page->section) } }}</td>
                 <td>{{ $page->slug }}</td>
                 <td>
                     <a href="{{ route('admin.pages.edit', $page) }}">Edit</a>

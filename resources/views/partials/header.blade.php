@@ -129,13 +129,13 @@
                     </ul>
                 </li>
                 <li class="has-dropdown">
-                    <a href="{{ route('students') }}" @if(request()->routeIs('students') || request()->routeIs('prefects.*') || request()->routeIs('clubs.*')) class="active" @endif>Student Life</a>
+                    <a href="{{ route('students') }}" @if(request()->routeIs('students') || request()->routeIs('prefects.*') || request()->routeIs('clubs.*')) class="active" @endif>Learner&rsquo;s Life</a>
                     <ul class="dropdown">
                         <li><a href="{{ route('staff.index') }}">School Leadership</a></li>
                         <li><a href="{{ route('clubs.index') }}">Clubs</a></li>
                         <li><a href="{{ route('prefects.index') }}">Prefects</a></li>
                         <li><a href="{{ route('pages.show', 'social-responsibility') }}">Social Responsibility</a></li>
-                        <li><a href="{{ route('pages.show', 'spiritual-welfare') }}">Spiritual Welfare</a></li>
+                        <li><a href="{{ route('pages.show', 'spiritual-welfare') }}">Islamic Welfare</a></li>
                     </ul>
                 </li>
                 <li class="has-dropdown">

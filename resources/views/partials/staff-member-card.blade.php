@@ -7,11 +7,13 @@
 @endphp
 
 <article class="staff-member-card">
-    @if($member->image)
-        <div class="staff-member-card__photo">
+    <div class="staff-member-card__photo">
+        @if($member->image)
             <x-school-image :src="$member->image" variant="portrait" :label="$member->name" :alt="$member->name" />
-        </div>
-    @endif
+        @else
+            <x-image-placeholder variant="portrait" label="Staff Photo" class="staff-member-card__photo-placeholder" />
+        @endif
+    </div>
     <div class="staff-member-card__body">
         <div class="staff-member-card__names">
             <span class="staff-member-card__fname">{{ $firstName }}</span>

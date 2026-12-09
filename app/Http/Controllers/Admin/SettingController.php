@@ -26,13 +26,13 @@ class SettingController extends Controller
     public function update(Request $request)
     {
         $fields = [
-            'school_name', 'motto', 'tagline', 'school_story', 'about_school_content', 'school_anthem', 'phone', 'phone_2', 'phone_3', 'email', 'address',
+            'school_name', 'motto', 'tagline', 'home_story', 'school_story', 'about_school_content', 'school_anthem', 'phone', 'phone_2', 'phone_3', 'email', 'address',
             'levels_offered', 'admission_status', 'center_number', 'head_teacher_name', 'head_teacher_message', 'mission', 'vision', 'core_values',
             'years_existence', 'facebook', 'twitter',
         ];
 
         $plainTextFields = [
-            'tagline', 'school_story', 'about_school_content', 'school_anthem',
+            'tagline', 'home_story', 'school_story', 'about_school_content', 'school_anthem',
             'head_teacher_message', 'mission', 'vision', 'mission_objectives', 'short_term_objectives',
         ];
 

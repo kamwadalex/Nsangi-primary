@@ -3,7 +3,6 @@
 namespace App\Support;
 
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
 
 class SiteImageImporter
 {
@@ -12,31 +11,32 @@ class SiteImageImporter
         return base_path('Images');
     }
 
-    public static function import(string $sourceFilename, string $directory, ?string $destBasename = null): ?string
-    {
+    public static function import(
+        string $sourceFilename,
+        string $directory,
+        ?string $destBasename = null,
+        int $maxWidth = 1600
+    ): ?string {
         $source = self::imagesDirectory().DIRECTORY_SEPARATOR.$sourceFilename;
 
         if (! File::exists($source)) {
             return null;
         }
 
-        $extension = strtolower(pathinfo($source, PATHINFO_EXTENSION)) ?: 'jpg';
-        $basename = $destBasename
-            ? Str::slug($destBasename).'.'.$extension
-            : Str::slug(pathinfo($sourceFilename, PATHINFO_FILENAME)).'.'.$extension;
+        $maxWidth = match ($directory) {
+            'settings' => match ($destBasename) {
+                'hero_image', 'page_banner' => 1920,
+                'about_image' => 1600,
+                'head_teacher_photo' => 800,
+                default => 1600,
+            },
+            'gallery' => 1200,
+            'prefects' => 800,
+            default => $maxWidth,
+        };
 
-        $relativePath = trim($directory, '/').'/'.$basename;
-        $destination = storage_path('app/public/'.$relativePath);
+        $quality = $directory === 'gallery' ? 72 : 80;
 
-        File::ensureDirectoryExists(dirname($destination));
-        File::copy($source, $destination);
-
-        // PHP's built-in server returns 403 for symlinks outside the docroot on Windows,
-        // so keep a real copy under public/storage for local serving.
-        $publicDestination = public_path('storage/'.$relativePath);
-        File::ensureDirectoryExists(dirname($publicDestination));
-        File::copy($source, $publicDestination);
-
-        return $relativePath;
+        return ImageOptimizer::importFromPath($source, $directory, $destBasename, $maxWidth, $quality);
     }
 }

@@ -25,10 +25,10 @@ class SiteImageSeeder extends Seeder
     private function seedSettings(): void
     {
         $settings = [
-            'hero_image' => 'SchoolImage2.jpeg',
+            'hero_image' => 'Building for another hero.jpeg',
             'page_banner' => 'Building for another hero.jpeg',
+            'about_image' => 'Building for another hero.jpeg',
             'head_teacher_photo' => 'HeadTeacherMessage.jpeg',
-            'about_image' => 'SchoolImage1.jpeg',
         ];
 
         foreach ($settings as $key => $source) {
@@ -79,10 +79,46 @@ class SiteImageSeeder extends Seeder
     private function seedGallery(): void
     {
         $galleryItems = [
-            ['title' => 'School Campus', 'source' => 'Main building for welcome hero.jpeg', 'sort_order' => 1],
-            ['title' => 'School Life', 'source' => 'SChool Image2.jpeg', 'sort_order' => 2],
-            ['title' => 'School Library', 'source' => 'Library2.jpeg', 'sort_order' => 3],
-            ['title' => 'Science Laboratory', 'source' => 'Lab1.jpeg', 'sort_order' => 4],
+            [
+                'title' => 'School Campus',
+                'source' => 'Building for another hero.jpeg',
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'Our Pupils',
+                'source' => 'WhatsApp Image 2026-12-08 at 14.00.53 (4).jpeg',
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'School Football Team',
+                'source' => 'WhatsApp Image 2026-12-08 at 14.00.55.jpeg',
+                'sort_order' => 3,
+            ],
+            [
+                'title' => 'Pupils Talent Show',
+                'source' => 'WhatsApp Image 2026-12-04 at 15.33.27d.jpeg',
+                'sort_order' => 4,
+            ],
+            [
+                'title' => 'School Presentation Day',
+                'source' => 'WhatsApp Image 2026-12-08 at 14.00.55 (2).jpeg',
+                'sort_order' => 5,
+            ],
+            [
+                'title' => 'Dance and Creative Arts',
+                'source' => 'WhatsApp Image 2026-12-08 at 14.00.55 (3).jpeg',
+                'sort_order' => 6,
+            ],
+            [
+                'title' => 'Cultural Performance',
+                'source' => 'WhatsApp Image 2026-12-08 at 14.00.55 (4).jpeg',
+                'sort_order' => 7,
+            ],
+            [
+                'title' => 'Choir and Graduation',
+                'source' => 'WhatsApp Image 2026-12-08 at 14.00.55 (1).jpeg',
+                'sort_order' => 8,
+            ],
         ];
 
         $namedGalleryFiles = File::files(SiteImageImporter::imagesDirectory());
@@ -95,7 +131,7 @@ class SiteImageSeeder extends Seeder
             $galleryItems[] = [
                 'title' => 'Gallery '.$number,
                 'source' => $file->getFilename(),
-                'sort_order' => 10 + $number,
+                'sort_order' => 20 + $number,
             ];
         }
 

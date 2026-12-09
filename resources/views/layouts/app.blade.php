@@ -7,6 +7,9 @@
     @include('partials.seo')
     @include('partials.favicon')
     <script>document.documentElement.classList.add('js-enabled');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ @filemtime(public_path('css/app.css')) ?: '1' }}">
     <style>html { scroll-behavior: smooth; }</style>
 </head>
@@ -58,7 +61,8 @@
             var revealItems = document.querySelectorAll(
                 '.section, .page-content, .page-hero, .about-section, .contact-page__grid, ' +
                 '.grid-2 > *, .grid-3 > *, .grid-4 > *, .gallery-item, .post-card, .event-card, ' +
-                '.calendar-card, .staff-member-card, .about-profile-card, .value-box, .prefect-card'
+                '.calendar-card, .staff-member-card, .about-profile-card, .value-box, .prefect-card, ' +
+                '.section-header, .head-teacher-grid, .testimonial-card, .hero__content > *'
             );
             var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

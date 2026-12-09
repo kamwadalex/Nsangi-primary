@@ -34,7 +34,7 @@
                 <input type="file" id="hero_image" name="hero_image" class="form-control" accept="image/*">
             </div>
             <div class="form-group">
-                <label for="head_teacher_photo">Head Teacher Photo</label>
+                <label for="head_teacher_photo">Director Photo</label>
                 @include('admin.partials.image-preview', [
                     'current' => $settings['head_teacher_photo'] ?? null,
                     'input' => 'head_teacher_photo',
@@ -81,7 +81,12 @@
                 @include('admin.partials.plain-text-hint')
             </div>
             <div class="form-group" style="grid-column: 1 / -1;">
-                <label for="school_story">School Story (Humble Beginning)</label>
+                <label for="home_story">Home Page Intro (short)</label>
+                <textarea id="home_story" name="home_story" class="form-control" rows="5">{{ \App\Support\PlainTextContent::toPlain($settings['home_story'] ?? '') }}</textarea>
+                @include('admin.partials.plain-text-hint')
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label for="school_story">School Story (full history — About page)</label>
                 <textarea id="school_story" name="school_story" class="form-control" rows="10">{{ \App\Support\PlainTextContent::toPlain($settings['school_story'] ?? '') }}</textarea>
                 @include('admin.partials.plain-text-hint')
             </div>
@@ -132,11 +137,11 @@
                 <input type="text" id="years_existence" name="years_existence" class="form-control" value="{{ $settings['years_existence'] ?? '' }}">
             </div>
             <div class="form-group">
-                <label for="head_teacher_name">Head Teacher Name</label>
+                <label for="head_teacher_name">Director Name</label>
                 <input type="text" id="head_teacher_name" name="head_teacher_name" class="form-control" value="{{ $settings['head_teacher_name'] ?? '' }}">
             </div>
             <div class="form-group" style="grid-column: 1 / -1;">
-                <label for="head_teacher_message">Head Teacher Message</label>
+                <label for="head_teacher_message">Director Message (shown on home page)</label>
                 <textarea id="head_teacher_message" name="head_teacher_message" class="form-control" rows="6">{{ \App\Support\PlainTextContent::toPlain($settings['head_teacher_message'] ?? '') }}</textarea>
                 @include('admin.partials.plain-text-hint')
             </div>

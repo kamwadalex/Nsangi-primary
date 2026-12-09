@@ -5,7 +5,7 @@
 @section('content')
 <div class="admin-header">
     <h1 style="margin: 0;">Admissions</h1>
-    <p style="margin: 0.35rem 0 0; color: #666;">Online applications submitted for Nursery to P.6 are stored here for review.</p>
+    <p style="margin: 0.35rem 0 0; color: #666;">Online applications submitted for Nursery to P.7 are stored here for review.</p>
 </div>
 
 <div class="stat-grid" style="margin-bottom: 2rem;">

@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -64,6 +65,80 @@ class ImageOptimizer
         return $filename;
     }
 
+    /**
+     * Optimize a file already on disk and store it under public storage.
+     */
+    public static function importFromPath(
+        string $sourcePath,
+        string $directory,
+        ?string $destBasename = null,
+        int $maxWidth = 1600,
+        int $quality = 82,
+        string $disk = 'public'
+    ): ?string {
+        if (! is_file($sourcePath) || filesize($sourcePath) === 0) {
+            return null;
+        }
+
+        $mime = strtolower((string) mime_content_type($sourcePath));
+        $extension = strtolower(pathinfo($sourcePath, PATHINFO_EXTENSION)) ?: 'jpg';
+        $basename = $destBasename
+            ? Str::slug($destBasename).'.'.$extension
+            : Str::uuid().'.'.$extension;
+        $relativePath = trim($directory, '/').'/'.$basename;
+
+        if (! extension_loaded('gd')) {
+            return self::copyToPublicStorage($sourcePath, $relativePath, $disk);
+        }
+
+        $source = self::createImageResource($sourcePath, $mime);
+
+        if (! $source) {
+            return self::copyToPublicStorage($sourcePath, $relativePath, $disk);
+        }
+
+        $width = imagesx($source);
+        $height = imagesy($source);
+
+        if ($width <= 0 || $height <= 0) {
+            imagedestroy($source);
+
+            return self::copyToPublicStorage($sourcePath, $relativePath, $disk);
+        }
+
+        $targetWidth = min($width, $maxWidth);
+        $targetHeight = (int) round($height * ($targetWidth / $width));
+
+        $canvas = imagecreatetruecolor($targetWidth, $targetHeight);
+
+        if (in_array($mime, ['image/png', 'image/webp', 'image/gif'], true)) {
+            imagealphablending($canvas, false);
+            imagesavealpha($canvas, true);
+            $transparent = imagecolorallocatealpha($canvas, 0, 0, 0, 127);
+            imagefilledrectangle($canvas, 0, 0, $targetWidth, $targetHeight, $transparent);
+        }
+
+        imagecopyresampled($canvas, $source, 0, 0, 0, 0, $targetWidth, $targetHeight, $width, $height);
+        imagedestroy($source);
+
+        $outputMime = $mime === 'image/png' ? 'image/png' : 'image/jpeg';
+        if ($outputMime === 'image/jpeg' && $extension !== 'png' && $extension !== 'gif' && $extension !== 'webp') {
+            $relativePath = trim($directory, '/').'/'.($destBasename ? Str::slug($destBasename) : Str::uuid()).'.jpg';
+        }
+
+        $binary = self::encodeImage($canvas, $outputMime, $quality);
+        imagedestroy($canvas);
+
+        if ($binary === null) {
+            return self::copyToPublicStorage($sourcePath, $relativePath, $disk);
+        }
+
+        Storage::disk($disk)->put($relativePath, $binary);
+        PublicStorageMirror::sync($relativePath, $disk);
+
+        return $relativePath;
+    }
+
     public static function delete(?string $path, string $disk = 'public'): void
     {
         if ($path && Storage::disk($disk)->exists($path)) {
@@ -76,6 +151,16 @@ class ImageOptimizer
                 @unlink($publicPath);
             }
         }
+    }
+
+    private static function copyToPublicStorage(string $sourcePath, string $relativePath, string $disk): string
+    {
+        $destination = Storage::disk($disk)->path($relativePath);
+        File::ensureDirectoryExists(dirname($destination));
+        File::copy($sourcePath, $destination);
+        PublicStorageMirror::sync($relativePath, $disk);
+
+        return $relativePath;
     }
 
     private static function storeAndMirror(UploadedFile $file, string $directory, string $disk): string

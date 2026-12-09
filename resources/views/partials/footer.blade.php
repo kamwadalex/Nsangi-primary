@@ -11,16 +11,16 @@
         <div class="footer-grid">
             <div>
                 <h4>About Us</h4>
-                <p>{{ Str::limit($school['tagline'] ?? 'Nsangi Parents\' Primary School — providing quality education from Nursery to P.6.', 160) }}</p>
+                <p>{{ Str::limit($school['tagline'] ?? 'Nsangi Parents\' Primary School — providing quality education from Nursery to P.7.', 160) }}</p>
             </div>
             <div>
-                <h4>Explore</h4>
+                <h4>Quick Links</h4>
                 <ul>
                     <li><a href="{{ route('about') }}#about-school">About the School</a></li>
-                    <li><a href="{{ route('academics') }}">Academics</a></li>
-                    <li><a href="{{ route('staff.index') }}">School Staff</a></li>
-                    <li><a href="{{ route('clubs.index') }}">Clubs &amp; Activities</a></li>
-                    <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
+                    <li><a href="{{ route('academics.school-fees') }}">School Fees</a></li>
+                    <li><a href="{{ route('staff.index') }}">Staff</a></li>
+                    <li><a href="{{ route('about') }}#board-of-governors">School Management</a></li>
+                    <li><a href="{{ route('pages.show', 'social-responsibility') }}">Social Responsibility</a></li>
                 </ul>
             </div>
             <div>
@@ -47,12 +47,12 @@
                 </ul>
             </div>
             <div>
-                <h4>Parents</h4>
+                <h4>Useful Links</h4>
                 <ul>
-                    <li><a href="{{ route('academics.school-fees') }}">School Fees</a></li>
-                    <li><a href="{{ route('applications.primary.create') }}">Online Application</a></li>
-                    <li><a href="{{ route('about') }}#about-school">Day &amp; Boarding</a></li>
+                    <li><a href="{{ route('news.index') }}">School News</a></li>
+                    <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                     <li><a href="{{ route('school-programme') }}">School Programme</a></li>
+                    <li><a href="{{ route('applications.primary.create') }}">Apply Online</a></li>
                     <li><a href="{{ route('contact') }}">Contact the School</a></li>
                 </ul>
             </div>

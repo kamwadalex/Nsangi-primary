@@ -15,7 +15,7 @@ class HomeController extends Controller
         return view('home', [
             'latestPosts' => Post::published()->latest('published_at')->take(3)->get(),
             'upcomingEvents' => Event::published()->upcoming()->take(4)->get(),
-            'adminStaff' => StaffMember::published()->category('administration')->orderBy('sort_order')->take(5)->get(),
+            'adminStaff' => StaffMember::published()->category('administration')->orderBy('sort_order')->take(6)->get(),
             'galleryItems' => GalleryItem::published()->orderBy('sort_order')->take(8)->get(),
             'testimonials' => Testimonial::published()->orderBy('sort_order')->take(12)->get(),
         ]);

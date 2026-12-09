@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\PrimaryApplication;
+use App\Models\Setting;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Str;
 
 class AdmissionsController extends Controller
 {
@@ -31,5 +34,35 @@ class AdmissionsController extends Controller
         \App\Support\AdminUnreadCounts::forget();
 
         return view('admin.admissions.primary-show', ['application' => $primaryApplication]);
+    }
+
+    public function printPrimary(PrimaryApplication $primaryApplication)
+    {
+        return view('applications.primary-print', $this->primaryPrintViewData($primaryApplication) + [
+            'isPdf' => false,
+        ]);
+    }
+
+    public function downloadPrimary(PrimaryApplication $primaryApplication)
+    {
+        $filename = 'admission-'.str_pad((string) $primaryApplication->id, 5, '0', STR_PAD_LEFT)
+            .'-'.Str::slug($primaryApplication->child_name).'.pdf';
+
+        return Pdf::loadView(
+            'applications.primary-print',
+            $this->primaryPrintViewData($primaryApplication) + ['isPdf' => true]
+        )->download($filename);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function primaryPrintViewData(PrimaryApplication $primaryApplication): array
+    {
+        return [
+            'application' => $primaryApplication,
+            'school' => Setting::allCached(),
+            'pdfEmbedImages' => true,
+        ];
     }
 }

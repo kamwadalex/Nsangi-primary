@@ -62,10 +62,10 @@
 
     <section id="pages" class="admin-help__section">
         <h2>4. Pages</h2>
-        <p>Open <a href="{{ route('admin.pages.index') }}">Pages</a> to edit content pages under Academics and Students.</p>
+        <p>Open <a href="{{ route('admin.pages.index') }}">Pages</a> to edit content pages under Academics and Learner&rsquo;s Life.</p>
         <ul>
             <li>Keep the <strong>slug</strong> unchanged unless you know it is safe (some slugs link to special forms such as applications).</li>
-            <li>Use <strong>section</strong> (academics / students) so the page appears in the correct menu group.</li>
+            <li>Use <strong>section</strong> (academics / learner&rsquo;s life) so the page appears in the correct menu group.</li>
             <li>Uncheck <strong>Published</strong> to hide a page without deleting it.</li>
         </ul>
     </section>
@@ -93,7 +93,7 @@
         <h2>7. Messages &amp; enquiries</h2>
         <ul>
             <li><a href="{{ route('admin.messages.index') }}">Messages</a> — contact form submissions from the website. Unread items show a badge in the sidebar.</li>
-            <li>Use the contact messages to respond to parents asking about Nursery to P.6 admission, fees, requirements, and school visits.</li>
+            <li>Use the contact messages to respond to parents asking about Nursery to P.7 admission, fees, requirements, and school visits.</li>
         </ul>
     </section>
 

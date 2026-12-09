@@ -21,6 +21,7 @@ $icon = match($name) {
     'sport' => '<svg class="'.$class.'" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>',
     'flask' => '<svg class="'.$class.'" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path d="M9 3h6M10 3v6.76L4.5 19.5A1.5 1.5 0 0 0 6 22h12a1.5 1.5 0 0 0 1.5-2.5L14 9.76V3"/><path d="M8.5 14h7"/></svg>',
     'church' => '<svg class="'.$class.'" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path d="M12 2v4M8 6h8M10 6V4h4v2"/><path d="M12 6v4"/><path d="M6 22V10l6-4 6 4v12"/><path d="M6 22h12M9 22v-6h6v6"/></svg>',
+    'mosque' => '<svg class="'.$class.'" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path d="M12 3c-2 2-4 2-6 2v2c2 0 3 1 4 3v12h4V10c1-2 2-3 4-3V5c-2 0-4 0-6-2z"/><path d="M5 21h14"/><circle cx="12" cy="13" r="1.5"/></svg>',
     default => '',
 };
 @endphp

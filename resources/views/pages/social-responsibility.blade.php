@@ -33,7 +33,7 @@
 
             <div class="card student-activity-card">
                 <div class="feature-card__icon feature-card__icon--red" aria-hidden="true">
-                    <x-icons name="church" />
+                    <x-icons name="mosque" />
                 </div>
                 <h3>Community Values</h3>
                 <p>Pupils take part in activities that nurture respect, kindness, discipline, and a spirit of service to their families, school, and wider community.</p>

@@ -1,64 +1,64 @@
 @extends('layouts.app')
 
-@section('title', 'Spiritual Welfare — ' . ($school['school_name'] ?? "Nsangi Parents' Primary School"))
+@section('title', 'Islamic & Moral Welfare — ' . ($school['school_name'] ?? "Nsangi Parents' Primary School"))
 
 @section('content')
 @include('partials.page-hero', [
-    'title' => 'Spiritual Welfare',
-    'subtitle' => 'Nurturing character, respect, and moral responsibility',
+    'title' => 'Islamic & Moral Welfare',
+    'subtitle' => 'Nurturing faith, adab, and responsibility in young Muslims',
 ])
 
 <section class="page-content">
     <div class="container">
-        <p class="students-intro">Character development is at the heart of life at {{ $school['school_name'] ?? "Nsangi Parents' Primary School" }}. We guide pupils to grow in respect, honesty, responsibility, and care for others.</p>
+        <p class="students-intro">As an Islam-based school, {{ $school['school_name'] ?? "Nsangi Parents' Primary School" }} helps pupils grow in taqwa, good character, and respect for Allah, their teachers, parents, and one another.</p>
 
         <div class="grid-2 student-activity-grid">
             <div class="card student-activity-card">
                 <div class="feature-card__icon feature-card__icon--green" aria-hidden="true">
                     <x-icons name="star" />
                 </div>
-                <h3>Daily Prayers</h3>
-                <p>Each school day begins and ends with prayer, helping students to seek God’s guidance in their studies, relationships, and personal conduct. Morning assembly prayers and classroom devotions create a calm, focused, and God-centred atmosphere.</p>
+                <h3>Duha &amp; Daily Adhkar</h3>
+                <p>School days begin with remembrance of Allah and short supplications that help pupils start learning with calm hearts and focused minds.</p>
             </div>
 
             <div class="card student-activity-card">
                 <div class="feature-card__icon feature-card__icon--red" aria-hidden="true">
-                    <x-icons name="church" />
+                    <x-icons name="mosque" />
                 </div>
-                <h3>Character Building</h3>
-                <p>School activities help pupils practise honesty, kindness, respect, and responsibility in their daily learning and relationships.</p>
+                <h3>Islamic Studies &amp; Qur’an</h3>
+                <p>Pupils learn Qur’an reading, basic fiqh, Islamic history, and manners (adab) appropriate to their age, guided by qualified teachers.</p>
             </div>
 
             <div class="card student-activity-card">
                 <div class="feature-card__icon feature-card__icon--green" aria-hidden="true">
                     <x-icons name="compass" />
                 </div>
-                <h3>Reflection &amp; Guidance</h3>
-                <p>Pupils receive guidance that helps them reflect on their choices, solve problems peacefully, and grow into confident and responsible young people.</p>
+                <h3>Guidance &amp; Counselling</h3>
+                <p>Teachers and school leaders offer gentle guidance so children learn to make honest choices, solve problems peacefully, and seek help when they need it.</p>
             </div>
 
             <div class="card student-activity-card">
                 <div class="feature-card__icon feature-card__icon--red" aria-hidden="true">
                     <x-icons name="users" />
                 </div>
-                <h3>Religious Movements</h3>
-                <p>Pupils take part in age-appropriate values activities, songs, stories, and group discussions that promote kindness, cooperation, respect, and care for others.</p>
+                <h3>Islamic Societies</h3>
+                <p>Pupils join age-appropriate Muslim pupils’ clubs for recitation, quizzes, nasheeds, and talks that strengthen brotherhood, sisterhood, and school spirit.</p>
             </div>
 
             <div class="card student-activity-card">
                 <div class="feature-card__icon feature-card__icon--green" aria-hidden="true">
                     <x-icons name="award" />
                 </div>
-                <h3>Moral &amp; Pastoral Guidance</h3>
-                <p>The school chaplain and religious teachers offer counselling, sacramental preparation, and moral instruction. Students are guided to uphold integrity, respect, and discipline in line with the school’s mission of forming God-fearing citizens.</p>
+                <h3>Moral &amp; Pastoral Care</h3>
+                <p>Religious teachers support pupils with counselling, salah arrangements, and reminders about cleanliness, honesty, and discipline in line with Islamic teaching.</p>
             </div>
 
             <div class="card student-activity-card">
                 <div class="feature-card__icon feature-card__icon--red" aria-hidden="true">
                     <x-icons name="heart" />
                 </div>
-                <h3>Acts of Charity</h3>
-                <p>Spiritual welfare is expressed through works of mercy and service to others. Students are encouraged to put faith into action by supporting the needy, visiting the sick, and participating in charitable initiatives guided by Christian love.</p>
+                <h3>Charity &amp; Service (Sadaqah)</h3>
+                <p>Pupils learn to care for others through simple acts of charity, visits, and service projects that put compassion and generosity into practice.</p>
             </div>
         </div>
     </div>

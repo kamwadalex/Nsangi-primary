@@ -123,6 +123,8 @@ Route::prefix('admin')->name('admin.')->middleware('admin.secure')->group(functi
 
         Route::get('admissions', [AdmissionsController::class, 'index'])->name('admissions.index');
         Route::get('admissions/primary', [AdmissionsController::class, 'primary'])->name('admissions.primary.index');
+        Route::get('admissions/primary/{primaryApplication}/print', [AdmissionsController::class, 'printPrimary'])->name('admissions.primary.print');
+        Route::get('admissions/primary/{primaryApplication}/download', [AdmissionsController::class, 'downloadPrimary'])->name('admissions.primary.download');
         Route::get('admissions/primary/{primaryApplication}', [AdmissionsController::class, 'showPrimary'])->name('admissions.primary.show');
     });
 });

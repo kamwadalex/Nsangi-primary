@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
 @section('title', 'Online Application — ' . ($school['school_name'] ?? "Nsangi Parents' Primary School"))
-@section('meta_description', 'Submit an online application enquiry for Nursery to P.6 at ' . ($school['school_name'] ?? "Nsangi Parents' Primary School") . '.')
+@section('meta_description', 'Submit an online application enquiry for Nursery to P.7 at ' . ($school['school_name'] ?? "Nsangi Parents' Primary School") . '.')
 
 @section('content')
 @include('partials.page-hero', [
     'title' => 'Online Application',
-    'subtitle' => 'Nursery to P.6 admissions',
+    'subtitle' => 'Nursery to P.7 admissions',
 ])
 
 <section class="page-content application-page">
@@ -23,7 +23,7 @@
                 </div>
                 <div>
                     <h2>{{ $school['school_name'] ?? "Nsangi Parents' Primary School" }}</h2>
-                    <p>Nursery to P.6 &middot; Mixed Day and Boarding</p>
+                    <p>Nursery to P.7 &middot; Mixed Day and Boarding</p>
                     <p class="application-paper__meta">Online admission application form</p>
                 </div>
                 <div class="application-paper__reference">
@@ -52,7 +52,7 @@
                     <label for="class_applying_for">Class applying for</label>
                     <select id="class_applying_for" name="class_applying_for" class="form-control application-paper__input" required>
                         <option value="">Select a class</option>
-                        @foreach(['Nursery', 'P.1', 'P.2', 'P.3', 'P.4', 'P.5', 'P.6'] as $class)
+                        @foreach(['Nursery', 'P.1', 'P.2', 'P.3', 'P.4', 'P.5', 'P.6', 'P.7'] as $class)
                             <option value="{{ $class }}" @selected(old('class_applying_for') === $class)>{{ $class }}</option>
                         @endforeach
                     </select>
@@ -71,7 +71,29 @@
             </section>
 
             <section class="application-paper__section">
-                <h3>2. Parent or guardian details</h3>
+                <h3>2. Previous schooling &amp; results</h3>
+                <p class="application-paper__section-note">For first-time entrants (e.g. Nursery), write <strong>First admission</strong> for former school and <strong>N/A</strong> for results if the child has not yet completed a school term elsewhere.</p>
+                <div class="form-grid form-grid--2">
+                <div class="form-group">
+                    <label for="former_school">Former / previous school</label>
+                    <input id="former_school" name="former_school" class="form-control application-paper__input" value="{{ old('former_school') }}" required placeholder="School name or First admission">
+                    @error('former_school')<span class="field-error">{{ $message }}</span>@enderror
+                </div>
+                <div class="form-group">
+                    <label for="previous_class">Class last completed <span class="field-hint">(optional)</span></label>
+                    <input id="previous_class" name="previous_class" class="form-control application-paper__input" value="{{ old('previous_class') }}" placeholder="e.g. P.3">
+                    @error('previous_class')<span class="field-error">{{ $message }}</span>@enderror
+                </div>
+                <div class="form-group form-group--full">
+                    <label for="previous_term_results">Results from the previous term</label>
+                    <textarea id="previous_term_results" name="previous_term_results" class="form-control application-paper__input" rows="4" required placeholder="Summarise the latest report card, aggregates, or position (e.g. English 78%, Maths 82%, Total aggregate 12).">{{ old('previous_term_results') }}</textarea>
+                    @error('previous_term_results')<span class="field-error">{{ $message }}</span>@enderror
+                </div>
+                </div>
+            </section>
+
+            <section class="application-paper__section">
+                <h3>3. Parent or guardian details</h3>
                 <div class="form-grid form-grid--2">
                 <div class="form-group">
                     <label for="guardian_name">Parent or guardian name</label>
@@ -92,11 +114,13 @@
             </section>
 
             <section class="application-paper__section">
-                <h3>3. Additional information</h3>
-                <div class="form-group">
-                    <label for="message">Anything the school should know <span class="field-hint">(optional)</span></label>
-                    <textarea id="message" name="message" class="form-control application-paper__input" rows="4">{{ old('message') }}</textarea>
-                @error('message')<span class="field-error">{{ $message }}</span>@enderror
+                <h3>4. Additional information</h3>
+                <div class="form-grid form-grid--1">
+                    <div class="form-group form-group--full">
+                        <label for="message">Anything the school should know <span class="field-hint">(optional)</span></label>
+                        <textarea id="message" name="message" class="form-control application-paper__input" rows="4">{{ old('message') }}</textarea>
+                        @error('message')<span class="field-error">{{ $message }}</span>@enderror
+                    </div>
                 </div>
             </section>
 

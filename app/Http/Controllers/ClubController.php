@@ -9,7 +9,7 @@ class ClubController extends Controller
 {
     private const CATEGORIES = [
         'academic' => 'Academic Clubs',
-        'ecclesiastical' => 'Ecclesiastical Movements',
+        'ecclesiastical' => 'Islamic Societies',
         'social' => 'Social Clubs',
     ];
 
@@ -23,11 +23,11 @@ class ClubController extends Controller
             ],
         ],
         'ecclesiastical' => [
-            'summary' => 'Ecclesiastical movements nurture the spiritual life of students in line with the school\'s Catholic identity. Members grow in prayer, service, and Christian leadership within the school community.',
+            'summary' => 'Islamic societies help pupils grow in iman, adab, and teamwork through Qur’an, du‘a, and activities that match our Islam-based school identity.',
             'points' => [
-                'Regular prayer meetings, retreats, and liturgical participation',
-                'Service to the school chapel and wider parish community',
-                'Formation in faith, discipline, and moral responsibility',
+                'Qur’an reading, memorisation support, and Islamic quizzes',
+                'Talks and reminders on salah, cleanliness, and good manners',
+                'Service activities that encourage sadaqah and care for others',
             ],
         ],
         'social' => [

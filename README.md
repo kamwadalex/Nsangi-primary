@@ -1,6 +1,6 @@
 # Nsangi Parents' Primary School Website
 
-Nsangi Parents' Primary School is a mixed day and boarding school offering Nursery to P.6.
+Nsangi Parents' Primary School is a mixed day and boarding school offering Nursery to P.7.
 
 Local development uses MySQL. Create the `nsangii_primary` database in MySQL or phpMyAdmin before running migrations; Laravel migrations create tables but do not create the database itself.
 

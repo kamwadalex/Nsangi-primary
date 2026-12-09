@@ -61,8 +61,33 @@ class PageController extends Controller
         if ($slug === 'social-responsibility') {
             return view('pages.social-responsibility', [
                 'labImage' => GalleryItem::published()
-                    ->where('title', 'Science Laboratory')
+                    ->where('title', 'Our Pupils')
                     ->value('image'),
+            ]);
+        }
+
+        if ($slug === 'co-curricular-activities') {
+            $page = Page::published()->where('slug', $slug)->firstOrFail();
+
+            $sportsTitles = ['School Football Team'];
+            $artsTitles = [
+                'Pupils Talent Show',
+                'School Presentation Day',
+                'Dance and Creative Arts',
+                'Cultural Performance',
+                'Choir and Graduation',
+            ];
+
+            return view('pages.co-curricular-activities', [
+                'page' => $page,
+                'sportsImages' => GalleryItem::published()
+                    ->whereIn('title', $sportsTitles)
+                    ->orderBy('sort_order')
+                    ->get(),
+                'artsImages' => GalleryItem::published()
+                    ->whereIn('title', $artsTitles)
+                    ->orderBy('sort_order')
+                    ->get(),
             ]);
         }
 
@@ -92,7 +117,7 @@ class PageController extends Controller
 
         $titles = [
             'academics' => 'Academics',
-            'students' => 'Students',
+            'students' => "Learner's Life",
         ];
 
         $data = [

@@ -24,7 +24,10 @@
                 <td>{{ $application->guardian_phone }}</td>
                 <td>{{ $application->created_at->format('M j, Y g:i A') }}</td>
                 <td>{{ $application->is_read ? 'Read' : 'Unread' }}</td>
-                <td><a href="{{ route('admin.admissions.primary.show', $application) }}">View</a></td>
+                <td class="admin-table__actions">
+                    <a href="{{ route('admin.admissions.primary.show', $application) }}">View</a>
+                    <a href="{{ route('admin.admissions.primary.download', $application) }}">PDF</a>
+                </td>
             </tr>
             @empty
             <tr><td colspan="8">No primary applications received.</td></tr>

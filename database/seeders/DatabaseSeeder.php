@@ -13,6 +13,7 @@ use App\Models\SchoolFee;
 use App\Models\SensitiveDocument;
 use App\Models\SensitiveSection;
 use App\Models\Setting;
+use App\Models\StaffMember;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -31,25 +32,26 @@ class DatabaseSeeder extends Seeder
         $settings = [
             'school_name' => "Nsangi Parents' Primary School",
             'motto' => 'Education is the Key',
-            'tagline' => "Nsangi Parents' Primary School is a mixed day and boarding school offering Nursery to P.6 education.",
-            'school_story' => "Nsangi Parents' Primary School is a mixed day and boarding school located on Nsangi Masaka Road. We provide a supportive learning environment for children from Nursery to P.6, preparing them to become law abiding and productive citizens.",
+            'tagline' => "Nsangi Parents' Primary School is a mixed day and boarding school offering Nursery to P.7 education.",
+            'home_story' => "The story of Nsangi Parents' Primary School begins with parents and community members who wanted a nearby Islam-based school where children could learn in a safe, caring environment.\n\nFrom modest classrooms and united families, the school has grown into a mixed day and boarding primary school for Nursery to P.7.",
+            'school_story' => "The story of Nsangi Parents' Primary School begins with parents and community members in Nsangi who wanted a nearby school where children could learn in a safe, caring environment rooted in Islamic values.\n\nIn the early years, lessons were held in modest classrooms with limited resources, yet families and teachers remained united in their commitment to education. From this humble beginning, the school has grown into a mixed day and boarding primary school serving children from Nursery to P.7.\n\nToday we continue to prepare law abiding, hardworking, and productive citizens who can serve their families, community, and country while living as responsible young Muslims.",
             'phone' => '0772331480',
             'phone_2' => '0758 008545',
             'phone_3' => '',
             'email' => 'nsangiparentsschool@gmail.com',
             'address' => 'Nsangi Masaka Rd, P.O.Box 89',
-            'levels_offered' => 'Nursery - P.6',
+            'levels_offered' => 'Nursery - P.7',
             'admission_status' => 'OPEN',
             'center_number' => '280020',
             'years_existence' => '',
-            'head_teacher_name' => '',
-            'head_teacher_message' => '',
+            'head_teacher_name' => 'Director',
+            'head_teacher_message' => "Dear Parents, Pupils, and Well-wishers,\n\nYou are welcome to Nsangi Parents' Primary School. Our school is committed to providing caring, quality education that helps children grow in knowledge, discipline, and good character from Nursery to P.7.\n\nWe work closely with parents to support every learner in day and boarding programmes. Please explore this website for information about our programmes, staff, fees, and school activities.\n\nThank you for partnering with us in your child's education.",
             'mission' => 'To prepare law abiding and productive citizens for the country.',
             'mission_objectives' => "To encourage effective teaching/learning, so that pupils become productive in future.\nTo employ Sports teachers to emphasize co-curricular activities.\nTo put more practice in languages 1 x 2 for easy communication.\nTo sensitize Parents of the importance of education.\nTo develop the School in all possible ways to meet the minimum standard indicators.",
             'short_term_objectives' => "Teachers should teach willingly to eradicate laziness from pupils.\nTeachers and pupils should attend School daily and participate in the daily School activities.\nSchool administration to regularly monitor teaching/learning.",
-            'vision' => '',
-            'core_values' => '',
-            'about_school_content' => "Nsangi Parents' Primary School is a mixed day and boarding school offering education from Nursery to P.6. Located on Nsangi Masaka Road, the school is committed to preparing law abiding and productive citizens for the country.",
+            'vision' => 'To be a leading primary school in providing quality, affordable education in Nsangi and beyond.',
+            'core_values' => 'Taqwa, Honesty, Hard Work, Cooperation',
+            'about_school_content' => "Nsangi Parents' Primary School is a mixed day and boarding school offering education from Nursery to P.7. Located on Nsangi Masaka Road, the school provides a safe and supportive environment grounded in discipline, cooperation, and steady academic growth.\n\nOur programmes follow the Uganda primary school curriculum, supported by dedicated teachers, practical learning activities, and a strong co-curricular programme. We emphasize literacy, numeracy, creativity, good behaviour, and service to the community.",
             'school_anthem' => '',
         ];
 
@@ -66,18 +68,18 @@ class DatabaseSeeder extends Seeder
         }
 
         $pages = [
-            ['slug' => 'about-school', 'title' => 'About the School', 'section' => 'about', 'sort_order' => 1, 'content' => "Nsangi Parents' Primary School is a mixed day and boarding school situated along Nsangi Masaka Road. We offer education from Nursery to P.6 in a safe, supportive environment that helps children grow in knowledge, confidence, discipline, and responsibility."],
+            ['slug' => 'about-school', 'title' => 'About the School', 'section' => 'about', 'sort_order' => 1, 'content' => "Nsangi Parents' Primary School is a mixed day and boarding school situated along Nsangi Masaka Road. We offer education from Nursery to P.7 in a safe, supportive environment that helps children grow in knowledge, confidence, discipline, and responsibility."],
             ['slug' => 'head-teachers', 'title' => 'School Leadership', 'section' => 'about', 'sort_order' => 2, 'content' => 'Our school leadership team works with teachers, parents, and pupils to maintain effective teaching, good discipline, and a caring learning environment.'],
             ['slug' => 'board-of-governors', 'title' => 'School Management', 'section' => 'about', 'sort_order' => 3, 'content' => 'The school management team provides direction for teaching, pupil welfare, staff coordination, and the continued development of Nsangi Parents\' Primary School.'],
             ['slug' => 'pta', 'title' => "Parents' Teachers' Association", 'section' => 'about', 'sort_order' => 4, 'content' => 'The Parents\' Teachers\' Association brings families and teachers together to support pupil welfare, effective learning, and school development.'],
             ['slug' => 'school-founders', 'title' => 'Our Community', 'section' => 'about', 'sort_order' => 5, 'content' => "Nsangi Parents' Primary School is built on the commitment of parents, teachers, and community members who value accessible, quality education for children in Nsangi."],
             ['slug' => 'school-anthem', 'title' => 'School Anthem', 'section' => 'about', 'sort_order' => 6, 'content' => 'School anthem lyrics can be updated by the administration through the admin panel.'],
-            ['slug' => 'school-curriculum', 'title' => 'School Curriculum', 'section' => 'academics', 'sort_order' => 1, 'content' => 'Our curriculum supports children from Nursery to P.6 through age-appropriate learning in literacy, numeracy, science, social studies, languages, creative work, physical education, and life skills.'],
+            ['slug' => 'school-curriculum', 'title' => 'School Curriculum', 'section' => 'academics', 'sort_order' => 1, 'content' => 'Our curriculum supports children from Nursery to P.7 through age-appropriate learning in literacy, numeracy, science, social studies, languages, creative work, physical education, and life skills.'],
             ['slug' => 'school-fees', 'title' => 'School Fees', 'section' => 'academics', 'sort_order' => 2, 'content' => 'The current fee structure for day and boarding pupils is shown below. Please contact the school office for clarification about fees, requirements, and admission arrangements.'],
             ['slug' => 'co-curricular-activities', 'title' => 'Co-curricular Activities', 'section' => 'academics', 'sort_order' => 3, 'content' => 'Pupils take part in sports, music, dance, drama, clubs, reading, creative work, and other activities that build confidence, teamwork, discipline, and talent.'],
             ['slug' => 'sensitive-information', 'title' => 'Parent Information', 'section' => 'academics', 'sort_order' => 4, 'content' => 'This section contains circulars, holiday work, notices, and other documents for parents and pupils.'],
             ['slug' => 'social-responsibility', 'title' => 'Social Responsibility', 'section' => 'students', 'sort_order' => 1, 'content' => 'Pupils learn to care for one another, respect their environment, and serve their families and community through age-appropriate activities.'],
-            ['slug' => 'spiritual-welfare', 'title' => 'Character &amp; Values', 'section' => 'students', 'sort_order' => 2, 'content' => 'Character development is part of everyday school life. Pupils are guided to practise honesty, respect, responsibility, kindness, and cooperation.'],
+            ['slug' => 'spiritual-welfare', 'title' => 'Islamic &amp; Moral Welfare', 'section' => 'students', 'sort_order' => 2, 'content' => 'Islamic and moral welfare is part of everyday school life. Pupils learn Qur’an, salah, adab, and good conduct alongside their academic programmes.'],
             ['slug' => 'school-programme', 'title' => 'School Programme', 'section' => null, 'sort_order' => 0, 'content' => 'The school programme includes lessons, reading, games, sports, clubs, creative activities, assemblies, and parent engagement throughout the term.'],
         ];
 
@@ -90,7 +92,7 @@ class DatabaseSeeder extends Seeder
         $schoolFees = [
             ['class' => 'Nursery', 'item' => 'Tuition', 'day_students' => '', 'boarding_students' => '', 'sort_order' => 1],
             ['class' => 'P.1 - P.3', 'item' => 'Tuition', 'day_students' => '', 'boarding_students' => '', 'sort_order' => 2],
-            ['class' => 'P.4 - P.6', 'item' => 'Tuition', 'day_students' => '', 'boarding_students' => '', 'sort_order' => 3],
+            ['class' => 'P.4 - P.7', 'item' => 'Tuition', 'day_students' => '', 'boarding_students' => '', 'sort_order' => 3],
         ];
 
         foreach ($schoolFees as $fee) {
@@ -116,9 +118,9 @@ class DatabaseSeeder extends Seeder
         );
 
         SensitiveDocument::updateOrCreate(
-            ['title' => 'Term 1 Holiday Work — Nursery to P.6', 'sensitive_section_id' => $holidayWorkSection->id],
+            ['title' => 'Term 1 Holiday Work — Nursery to P.7', 'sensitive_section_id' => $holidayWorkSection->id],
             [
-                'description' => 'Holiday activities and revision work for pupils from Nursery to P.6.',
+                'description' => 'Holiday activities and revision work for pupils from Nursery to P.7.',
                 'sort_order' => 1,
                 'is_published' => true,
             ]
@@ -243,21 +245,21 @@ class DatabaseSeeder extends Seeder
                 'sort_order' => 3,
             ],
             [
-                'name' => 'Good Citizenship Club',
+                'name' => 'Muslim Pupils Society',
                 'category' => 'ecclesiastical',
-                'description' => 'Encourages pupils to practise honesty, kindness, respect, responsibility, and service in everyday life.',
-                'patron' => 'School Teacher',
+                'description' => 'Helps pupils learn Islamic manners, cooperation, and leadership through talks, quizzes, and school service.',
+                'patron' => 'Religious Teacher',
                 'meeting_schedule' => 'Saturdays, 2:00 PM — School Hall',
-                'activities' => "Good manners and responsibility\nCare for the school environment\nHelping others\nPupil leadership activities",
+                'activities' => "Islamic quizzes and reminders\nCare for the musalla and school environment\nHelping younger pupils\nLeadership in assemblies",
                 'sort_order' => 1,
             ],
             [
-                'name' => 'Young Readers Club',
+                'name' => 'Qur\'an & Adab Club',
                 'category' => 'ecclesiastical',
-                'description' => 'Encourages pupils to discover books, share stories, and support one another in reading.',
-                'patron' => 'School Teacher',
+                'description' => 'Supports pupils in Qur’an reading, memorisation, and everyday adab at school and at home.',
+                'patron' => 'Religious Teacher',
                 'meeting_schedule' => 'Mondays, 4:30 PM — Library',
-                'activities' => "Shared reading\nStorytelling\nBook care\nReading progress activities",
+                'activities' => "Qur’an reading circles\nShort surah memorisation\nStories of the prophets\nRevision of salah and du‘a",
                 'sort_order' => 2,
             ],
             [
@@ -294,9 +296,9 @@ class DatabaseSeeder extends Seeder
         }
 
         $prefects = [
-            ['name' => 'Pupil Leader', 'position' => 'Head Pupil', 'class' => 'P.6', 'house' => 'Blue House', 'is_current' => true, 'sort_order' => 1],
-            ['name' => 'Pupil Leader', 'position' => 'Deputy Head Pupil', 'class' => 'P.6', 'house' => 'Green House', 'is_current' => true, 'sort_order' => 2],
-            ['name' => 'Pupil Leader', 'position' => 'Sports Leader', 'class' => 'P.6', 'house' => 'Red House', 'is_current' => true, 'sort_order' => 3],
+            ['name' => 'Pupil Leader', 'position' => 'Head Pupil', 'class' => 'P.7', 'house' => 'Blue House', 'is_current' => true, 'sort_order' => 1],
+            ['name' => 'Pupil Leader', 'position' => 'Deputy Head Pupil', 'class' => 'P.7', 'house' => 'Green House', 'is_current' => true, 'sort_order' => 2],
+            ['name' => 'Pupil Leader', 'position' => 'Sports Leader', 'class' => 'P.7', 'house' => 'Red House', 'is_current' => true, 'sort_order' => 3],
         ];
 
         foreach ($prefects as $prefect) {
@@ -306,30 +308,93 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        Testimonial::updateOrCreate(
-            ['name' => 'Sarah Nakimera'],
+        $testimonials = [
             [
-                'role' => 'Parent',
-                'content' => "Nsangi Parents' Primary School gives children a caring environment where they learn, build confidence, and develop good values.",
+                'name' => 'Sarah Nakimera',
+                'role' => 'Former Pupil, P.7 Promotion',
+                'content' => "Nsangi Parents' Primary School gave me a strong foundation in discipline, reading, and confidence. The teachers were dedicated and the environment encouraged personal growth. I am proud to have studied here.",
                 'sort_order' => 1,
-            ]
-        );
-
-        Testimonial::updateOrCreate(
-            ['name' => 'Mrs. Henry Walusimbi'],
+            ],
             [
+                'name' => 'Mr. Henry Walusimbi',
                 'role' => 'Parent',
-                'content' => 'As a parent, I appreciate the care given to pupils and the strong partnership between the school and families.',
+                'content' => 'As a parent, I appreciate the holistic approach to education at this school. My children have grown in character and academic performance.',
                 'sort_order' => 2,
-            ]
-        );
+            ],
+            [
+                'name' => 'Grace Nambi',
+                'role' => 'Parent',
+                'content' => "The school keeps parents informed and works with us to support our children's learning at home and at school.",
+                'sort_order' => 3,
+            ],
+        ];
+
+        foreach ($testimonials as $testimonial) {
+            Testimonial::updateOrCreate(
+                ['name' => $testimonial['name']],
+                $testimonial + ['is_published' => true]
+            );
+        }
+
+        $administrationStaff = [
+            [
+                'name' => 'Director',
+                'position' => 'Director',
+                'bio' => 'Provides overall leadership, vision, and direction for the school community.',
+                'sort_order' => 1,
+            ],
+            [
+                'name' => 'Head Teacher',
+                'position' => 'Head Teacher',
+                'bio' => 'Leads teaching, pupil welfare, and day-to-day academic programmes.',
+                'sort_order' => 2,
+            ],
+            [
+                'name' => 'Deputy Head Teacher',
+                'position' => 'Deputy Head Teacher',
+                'bio' => 'Supports school administration, discipline, and daily operations.',
+                'sort_order' => 3,
+            ],
+            [
+                'name' => 'Senior Teacher',
+                'position' => 'Senior Teacher / Academics',
+                'bio' => 'Leads academic programmes, lesson monitoring, and continuous assessment.',
+                'sort_order' => 4,
+            ],
+            [
+                'name' => 'School Bursar',
+                'position' => 'School Bursar',
+                'bio' => 'Oversees school finances, fees records, and reporting.',
+                'sort_order' => 5,
+            ],
+            [
+                'name' => 'Boarding Master',
+                'position' => 'Boarding Master',
+                'bio' => 'Supports boarding pupils with care, routine, and supervision.',
+                'sort_order' => 6,
+            ],
+        ];
+
+        foreach ($administrationStaff as $staff) {
+            StaffMember::updateOrCreate(
+                ['name' => $staff['name'], 'category' => 'administration'],
+                $staff + ['category' => 'administration', 'is_published' => true]
+            );
+        }
 
         AboutProfile::query()->delete();
 
         $aboutProfiles = [
-            ['name' => 'School Management', 'position' => 'Management Team', 'category' => 'board-of-governors', 'sort_order' => 1, 'bio' => 'Provides direction for the school and supports a positive learning environment for every child.'],
-            ['name' => 'Parent Representative', 'position' => 'Parent Representative', 'category' => 'pta', 'sort_order' => 1, 'bio' => 'Supports communication and cooperation between families, teachers, and school management.'],
-            ['name' => 'Nsangi Community', 'position' => 'Community Partner', 'category' => 'school-founders', 'sort_order' => 1, 'bio' => 'Parents and community members support the school\'s mission to provide quality education for children in Nsangi.'],
+            ['name' => 'Head Teacher', 'position' => 'Current Head Teacher', 'category' => 'head-teachers', 'sort_order' => 1, 'bio' => 'Leads the school with a commitment to academic progress, discipline, and holistic pupil development.', 'is_published' => true],
+            ['name' => 'Former Head Teacher', 'position' => 'Former Head Teacher', 'category' => 'head-teachers', 'sort_order' => 2, 'bio' => 'Served the school with dedication and helped strengthen its standards of learning and discipline.', 'is_published' => true],
+            ['name' => 'School Management', 'position' => 'Chairperson, School Management', 'category' => 'board-of-governors', 'sort_order' => 1, 'bio' => 'Provides strategic leadership and oversight for the governance of the school.', 'is_published' => true],
+            ['name' => 'Parent Representative', 'position' => 'Management Member — Parents Representative', 'category' => 'board-of-governors', 'sort_order' => 2, 'bio' => 'Voices the interests of parents and supports school–home partnership.', 'is_published' => true],
+            ['name' => 'Community Representative', 'position' => 'Management Member — Community', 'category' => 'board-of-governors', 'sort_order' => 3, 'bio' => 'Represents the wider Nsangi community in guiding school development.', 'is_published' => true],
+            ['name' => 'PTA Chairperson', 'position' => 'PTA Chairperson', 'category' => 'pta', 'sort_order' => 1, 'bio' => 'Leads the Parents\' Teachers\' Association in promoting cooperation between parents and teachers.', 'is_published' => true],
+            ['name' => 'PTA Vice Chairperson', 'position' => 'PTA Vice Chairperson', 'category' => 'pta', 'sort_order' => 2, 'bio' => 'Supports PTA programmes that benefit pupil welfare and school development.', 'is_published' => true],
+            ['name' => 'PTA Secretary', 'position' => 'PTA Secretary', 'category' => 'pta', 'sort_order' => 3, 'bio' => 'Coordinates PTA meetings and communication between parents and the school administration.', 'is_published' => true],
+            ['name' => 'Nsangi Parents Community', 'position' => 'Founding Parents Group', 'category' => 'school-founders', 'sort_order' => 1, 'bio' => 'Parents and community members established the school to provide accessible quality education for children in Nsangi.', 'is_published' => true],
+            ['name' => 'Local Leaders', 'position' => 'Community Supporters', 'category' => 'school-founders', 'sort_order' => 2, 'bio' => 'Local leaders supported the early growth of the school and continue to encourage community involvement.', 'is_published' => true],
         ];
 
         foreach ($aboutProfiles as $profile) {

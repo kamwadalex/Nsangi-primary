@@ -13,8 +13,8 @@
             </div>
         @endif
 
-        <div class="staff-table-wrap fees-table-wrap">
-            <table class="staff-table fees-table">
+        <div class="fees-table-wrap">
+            <table class="fees-table">
                 <thead>
                     <tr>
                         <th scope="col">Class</th>
