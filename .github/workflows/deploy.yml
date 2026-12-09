@@ -69,4 +69,4 @@ jobs:
           printf -v remote_path '%q' "$SSH_PATH"
           ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes \
             "$SSH_USER@$SSH_HOST" \
-            "cd $remote_path && bash scripts/remote-post-deploy.sh"
+            "cd $remote_path && SSH_PATH=$remote_path bash scripts/remote-post-deploy.sh"
