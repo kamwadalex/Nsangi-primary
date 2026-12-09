@@ -1,0 +1,72 @@
+name: Deploy production
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install PHP dependencies
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
+
+      - name: Build frontend assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          ssh-keygen -y -f "$HOME/.ssh/id_ed25519" > /dev/null
+          printf '%s\n' '[66.29.148.190]:21098 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDCkJP1g0OzJqLBa3oViJghezWmmxdfPseCyvtjV4UO/' > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+      - name: Upload application
+        env:
+          SSH_HOST: 66.29.148.190
+          SSH_USER: wjsdxueorw
+          SSH_PORT: '21098'
+          SSH_PATH: /home/wjsdxueorw/nsangiparentsprimaryschool.com
+        run: |
+          rsync -az --delete \
+            -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=yes" \
+            --exclude='/.env' \
+            --exclude='/.git/' \
+            --exclude='/storage/' \
+            --exclude='/public/storage' \
+            ./ "$SSH_USER@$SSH_HOST:$SSH_PATH/"
+
+          printf -v remote_path '%q' "$SSH_PATH"
+          ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes \
+            "$SSH_USER@$SSH_HOST" \
+            "cd $remote_path && bash scripts/remote-post-deploy.sh"

@@ -17,7 +17,7 @@ mkdir -p \
   bootstrap/cache \
   public/storage
 
-chmod -R ug+rwx storage bootstrap/cache || true
+chmod -R ug+rwx storage bootstrap/cache
 
 # Uploads live on the public disk. public/storage must be a symlink or new files
 # are written to storage/app/public and never appear on the site.
@@ -31,7 +31,7 @@ if [ ! -L public/storage ]; then
   php artisan storage:link
 fi
 
-chmod -R u=rwX,g=rX,o=rX storage/app/public || true
+chmod -R u=rwX,g=rX,o=rX storage/app/public
 ls -ld public/storage
 
 php artisan migrate --force

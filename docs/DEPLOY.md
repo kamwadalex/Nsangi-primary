@@ -1,41 +1,29 @@
-# Production deploy (cPanel / Namecheap)
+# Production deployment
 
-Planned site: https://nsangiparentsprimaryschool.com
-Deployment is not configured yet. Set the server host, account, and application path after the new hosting account is ready.
-This repository does not currently contain a GitHub Actions deployment workflow, so pushes will not deploy the site automatically.
+Site: https://nsangiparentsprimaryschool.com
 
-## 1. Point the domain at Laravel `public`
+`.github/workflows/deploy.yml` builds the Laravel app and deploys it over SSH after every push to `main`. You can also start it manually from the repository's **Actions** tab.
 
-In cPanel → **Domains** → `nsangiparentsprimaryschool.com` → edit **Document Root** to the `public` directory inside the application deploy path. Set the exact path after the hosting account is created.
+## GitHub Actions secret
 
-## 2. Add GitHub Actions secrets
+In the repository, open **Settings → Secrets and variables → Actions** and add this repository secret:
 
-Repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**
-
-| Secret name | Value |
+| Secret | Value |
 |---|---|
-| `SSH_HOST` | Hostname supplied by the new hosting provider |
-| `SSH_USER` | SSH account supplied by the new hosting provider |
-| `SSH_PORT` | SSH port supplied by the new hosting provider |
-| `SSH_PATH` | Absolute application path on the new server |
-| `SSH_PRIVATE_KEY` | Private deployment key for the new hosting account |
+| `SSH_PRIVATE_KEY` | Contents of the private key whose public key is authorized for this SSH account |
 
-Do **not** put the DB password in GitHub if `.env` already exists on the server (recommended). The workflow never overwrites `.env`.
+Do not add the private key or database password to the repository. The workflow preserves the server's `.env`, `storage/`, and `public/storage/` when uploading files.
 
-## 3. Configure deployment
+No host-key secret is needed: the workflow pins the server's observed ED25519 host key and requires an exact match. Its fingerprint is `SHA256:leU0ZK/uAvvS4xD0BwVkeOeep3FzA3oBBL5KvUPhM9M`. If the hosting provider rotates the server key, verify the replacement fingerprint with the provider before updating the pin.
 
-Once hosting is ready, add a deployment workflow that uses the secrets above, then push and verify the first deployment from GitHub Actions.
+## Server setup
 
-After the first successful deploy, seed once over SSH if the server database is empty. Use the new host's SSH details and application path:
+1. Use the authorized deployment key's **private** key contents for `SSH_PRIVATE_KEY`. The corresponding public key must be authorized for `wjsdxueorw` on port `21098`. If the `nsangi` key created on your workstation is the authorized one, use `C:\Users\FRED\.ssh\nsangi` as the source; never share or commit that file.
+2. `SSH_PATH` is set to `/home/wjsdxueorw/nsangiparentsprimaryschool.com`, which exists and is writable over SSH. Configure the domain's document root as `/home/wjsdxueorw/nsangiparentsprimaryschool.com/public`, not the Laravel project root. If cPanel does not allow that document root, use a separate application directory outside the document root and update `SSH_PATH`.
+3. Create the MySQL database and user in cPanel. Set the server-side `.env` to use database `wjsdxueorw_nsangidb`, user `wjsdxueorw_nsangi_user`, and the database password configured in cPanel. Keep `APP_DEBUG=false`, set the production `APP_URL`, and configure a valid `APP_KEY`. The workflow never overwrites `.env`.
+4. Ensure the SSH account can run PHP 8.2+ and has `rsync`, `bash`, and the PHP extensions required by Laravel available.
+5. Add the secrets, then push to `main` or run **Deploy production** from the **Actions** tab. Confirm the deployment job succeeds and check the production site.
 
-```powershell
-ssh <ssh-user>@<ssh-host>
-cd <application-path>
-php artisan db:seed --force
-```
+The workflow builds frontend assets and installs production Composer dependencies in GitHub Actions, uploads the built application, then runs the post-deploy script to link storage, run migrations, and cache Laravel configuration, routes, and views.
 
-## Notes
-
-- Builds run in GitHub Actions (`composer install --no-dev`, `npm run build`).
-- The new server needs the PHP CLI version required by `composer.json` for `artisan migrate` and cache commands.
-- Keep the server `.env` out of Git and configure its database credentials directly on the server.
+If the database is empty after the first deployment, seed it once over SSH from the application directory with `php artisan db:seed --force`. Do not run this on every deployment.
