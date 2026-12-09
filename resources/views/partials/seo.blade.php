@@ -29,7 +29,8 @@
 
     $sameAs = array_values(array_filter([
         $school['facebook_url'] ?? null,
-        $school['twitter_url'] ?? null,
+        $school['x_url'] ?? $school['twitter_url'] ?? null,
+        $school['tiktok_url'] ?? null,
         $school['instagram_url'] ?? null,
         $school['youtube_url'] ?? null,
     ]));

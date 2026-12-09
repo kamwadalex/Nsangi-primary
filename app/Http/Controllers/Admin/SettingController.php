@@ -31,6 +31,19 @@ class SettingController extends Controller
             'years_existence', 'facebook', 'twitter',
         ];
 
+        $socialLinks = $request->validate([
+            'x_url' => 'nullable|string|max:2048|url:http,https',
+            'tiktok_url' => 'nullable|string|max:2048|url:http,https',
+            'instagram_url' => 'nullable|string|max:2048|url:http,https',
+            'youtube_url' => 'nullable|string|max:2048|url:http,https',
+        ]);
+
+        foreach ($socialLinks as $field => $value) {
+            if ($request->exists($field)) {
+                Setting::set($field, trim((string) $value));
+            }
+        }
+
         $plainTextFields = [
             'tagline', 'home_story', 'school_story', 'about_school_content', 'school_anthem',
             'head_teacher_message', 'mission', 'vision', 'mission_objectives', 'short_term_objectives',

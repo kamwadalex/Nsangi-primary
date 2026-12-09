@@ -136,6 +136,26 @@
                 <label for="years_existence">Years of Existence</label>
                 <input type="text" id="years_existence" name="years_existence" class="form-control" value="{{ $settings['years_existence'] ?? '' }}">
             </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <h3 style="margin: 0; font-size: 1rem;">Social Media Links</h3>
+                <p style="color: var(--gray); font-size: 0.85rem; margin: 0.25rem 0 0;">Leave a link blank to hide its icon from the footer. Use the full profile or channel URL.</p>
+            </div>
+            <div class="form-group">
+                <label for="x_url">X</label>
+                <input type="url" id="x_url" name="x_url" class="form-control" value="{{ $settings['x_url'] ?? '' }}" placeholder="https://x.com/your-account">
+            </div>
+            <div class="form-group">
+                <label for="tiktok_url">TikTok</label>
+                <input type="url" id="tiktok_url" name="tiktok_url" class="form-control" value="{{ $settings['tiktok_url'] ?? '' }}" placeholder="https://www.tiktok.com/@your-account">
+            </div>
+            <div class="form-group">
+                <label for="instagram_url">Instagram</label>
+                <input type="url" id="instagram_url" name="instagram_url" class="form-control" value="{{ $settings['instagram_url'] ?? '' }}" placeholder="https://www.instagram.com/your-account">
+            </div>
+            <div class="form-group">
+                <label for="youtube_url">YouTube</label>
+                <input type="url" id="youtube_url" name="youtube_url" class="form-control" value="{{ $settings['youtube_url'] ?? '' }}" placeholder="https://www.youtube.com/@your-channel">
+            </div>
             <div class="form-group">
                 <label for="head_teacher_name">Director Name</label>
                 <input type="text" id="head_teacher_name" name="head_teacher_name" class="form-control" value="{{ $settings['head_teacher_name'] ?? '' }}">

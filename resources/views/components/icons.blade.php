@@ -22,6 +22,10 @@ $icon = match($name) {
     'flask' => '<svg class="'.$class.'" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path d="M9 3h6M10 3v6.76L4.5 19.5A1.5 1.5 0 0 0 6 22h12a1.5 1.5 0 0 0 1.5-2.5L14 9.76V3"/><path d="M8.5 14h7"/></svg>',
     'church' => '<svg class="'.$class.'" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path d="M12 2v4M8 6h8M10 6V4h4v2"/><path d="M12 6v4"/><path d="M6 22V10l6-4 6 4v12"/><path d="M6 22h12M9 22v-6h6v6"/></svg>',
     'mosque' => '<svg class="'.$class.'" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path d="M12 3c-2 2-4 2-6 2v2c2 0 3 1 4 3v12h4V10c1-2 2-3 4-3V5c-2 0-4 0-6-2z"/><path d="M5 21h14"/><circle cx="12" cy="13" r="1.5"/></svg>',
+    'x' => '<svg class="'.$class.'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.37L5.6 22H2.48l7.25-8.3L1.9 2h6.4l4.43 6.96L18.9 2Zm-1.1 18h1.73L7.36 3.88H5.5L17.8 20Z"/></svg>',
+    'tiktok' => '<svg class="'.$class.'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 6.2a5.7 5.7 0 0 1-3.5-1.2v8.2a6.2 6.2 0 1 1-5.3-6.1v3.2a3.1 3.1 0 1 0 2.2 3V2h3.2c.2 1.8 1.5 3.3 3.4 3.8v.4Z"/></svg>',
+    'instagram' => '<svg class="'.$class.'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg>',
+    'youtube' => '<svg class="'.$class.'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>',
     default => '',
 };
 @endphp

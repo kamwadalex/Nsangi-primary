@@ -2083,6 +2083,35 @@ textarea.form-control { min-height: 120px; resize: vertical; }
     font-size: 0.85rem;
 }
 
+.footer-bottom p { margin: 0; }
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer-social a {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #666;
+    border-radius: 50%;
+}
+
+.footer-social a:hover {
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.footer-social svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
 /* Pagination */
 .pagination {
     display: flex;

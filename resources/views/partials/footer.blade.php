@@ -4,6 +4,18 @@
         $school['phone_2'] ?? null,
         $school['phone_3'] ?? null,
     ])->filter()->implode(' | ');
+
+    $socialLinks = collect([
+        ['key' => 'x_url', 'name' => 'X', 'icon' => 'x'],
+        ['key' => 'tiktok_url', 'name' => 'TikTok', 'icon' => 'tiktok'],
+        ['key' => 'instagram_url', 'name' => 'Instagram', 'icon' => 'instagram'],
+        ['key' => 'youtube_url', 'name' => 'YouTube', 'icon' => 'youtube'],
+    ])->map(function (array $social) use ($school) {
+        $url = trim((string) ($school[$social['key']] ?? ''));
+        $scheme = parse_url($url, PHP_URL_SCHEME);
+
+        return $social + ['url' => filter_var($url, FILTER_VALIDATE_URL) && in_array($scheme, ['http', 'https'], true) ? $url : null];
+    })->filter(fn (array $social) => $social['url']);
 @endphp
 
 <footer class="site-footer">
@@ -58,6 +70,15 @@
             </div>
         </div>
         <div class="footer-bottom">
+            @if($socialLinks->isNotEmpty())
+                <nav class="footer-social" aria-label="Social media">
+                    @foreach($socialLinks as $social)
+                        <a href="{{ $social['url'] }}" aria-label="{{ $social['name'] }}" title="{{ $social['name'] }}" target="_blank" rel="noopener noreferrer">
+                            <x-icons :name="$social['icon']" />
+                        </a>
+                    @endforeach
+                </nav>
+            @endif
             <p>&copy; {{ date('Y') }} {{ $school['school_name'] ?? "Nsangi Parents' Primary School" }}. All rights reserved.</p>
         </div>
     </div>
