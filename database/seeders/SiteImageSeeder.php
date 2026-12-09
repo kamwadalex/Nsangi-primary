@@ -32,9 +32,13 @@ class SiteImageSeeder extends Seeder
         ];
 
         foreach ($settings as $key => $source) {
+            if (Setting::get($key)) {
+                continue;
+            }
+
             $path = SiteImageImporter::import($source, 'settings', $key);
 
-            if ($path) {
+            if ($path && ! Setting::get($key)) {
                 Setting::set($key, $path);
             }
         }
@@ -44,6 +48,10 @@ class SiteImageSeeder extends Seeder
 
     private function seedBadgeLogo(): void
     {
+        if (Setting::get('logo')) {
+            return;
+        }
+
         $badgeCandidates = [
             public_path('images/school-badge.png'),
             public_path('favicon.jpeg'),
@@ -68,12 +76,13 @@ class SiteImageSeeder extends Seeder
         $badgeExtension = strtolower(pathinfo($badgeSource, PATHINFO_EXTENSION));
         $badgePath = $badgeDir.'/school-badge.'.$badgeExtension;
         File::copy($badgeSource, $badgePath);
-        File::ensureDirectoryExists(public_path('storage/settings'));
-        File::copy($badgeSource, public_path('storage/settings/school-badge.'.$badgeExtension));
         if ($badgeExtension === 'jpeg' || $badgeExtension === 'jpg') {
             File::copy($badgeSource, public_path('favicon.jpeg'));
         }
-        Setting::set('logo', 'settings/school-badge.'.$badgeExtension);
+
+        if (! Setting::get('logo')) {
+            Setting::set('logo', 'settings/school-badge.'.$badgeExtension);
+        }
     }
 
     private function seedGallery(): void
@@ -138,13 +147,17 @@ class SiteImageSeeder extends Seeder
         usort($galleryItems, fn (array $a, array $b) => $a['sort_order'] <=> $b['sort_order']);
 
         foreach ($galleryItems as $item) {
+            if (GalleryItem::query()->where('title', $item['title'])->exists()) {
+                continue;
+            }
+
             $path = SiteImageImporter::import($item['source'], 'gallery', $item['title']);
 
             if (! $path) {
                 continue;
             }
 
-            GalleryItem::updateOrCreate(
+            GalleryItem::firstOrCreate(
                 ['title' => $item['title']],
                 [
                     'image' => $path,
@@ -166,15 +179,25 @@ class SiteImageSeeder extends Seeder
         ];
 
         foreach ($prefectPhotos as $item) {
+            $prefect = Prefect::query()
+                ->where('name', $item['name'])
+                ->where('is_current', $item['is_current'])
+                ->whereNull('image')
+                ->first();
+
+            if (! $prefect) {
+                continue;
+            }
+
             $path = SiteImageImporter::import($item['source'], 'prefects', $item['name']);
 
             if (! $path) {
                 continue;
             }
 
-            Prefect::query()
-                ->where('name', $item['name'])
-                ->where('is_current', $item['is_current'])
+            $prefect->newQuery()
+                ->whereKey($prefect->getKey())
+                ->whereNull('image')
                 ->update(['image' => $path]);
         }
     }

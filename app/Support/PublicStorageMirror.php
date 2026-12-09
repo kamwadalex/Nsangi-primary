@@ -25,6 +25,11 @@ class PublicStorageMirror
 
         $destination = public_path('storage/'.$relativePath);
         File::ensureDirectoryExists(dirname($destination));
+
+        if (realpath($source) === realpath($destination)) {
+            return;
+        }
+
         File::copy($source, $destination);
     }
 }

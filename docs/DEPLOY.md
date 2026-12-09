@@ -26,4 +26,6 @@ No host-key secret is needed: the workflow pins the server's observed ED25519 ho
 
 The workflow builds frontend assets and installs production Composer dependencies in GitHub Actions, uploads the built application, then runs the post-deploy script to link storage, run migrations, and cache Laravel configuration, routes, and views.
 
-If the database is empty after the first deployment, seed it once over SSH from the application directory with `php artisan db:seed --force`. Do not run this on every deployment.
+On a new deployment, import the bundled default site images once from the application directory with `php artisan db:seed --class=Database\Seeders\SiteImageSeeder --force`. The image seeder fills missing defaults without replacing existing settings, gallery entries, or prefect photos. Do not run it again if an administrator has deleted default gallery entries.
+
+If the database is otherwise empty after the first deployment, seed the remaining application data only after reviewing the seeder contents. Do not run `php artisan db:seed --force` blindly on production.
